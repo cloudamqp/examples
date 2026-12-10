@@ -8,7 +8,8 @@ on:
     paths: ["dotnet/mqttnet/**", ".github/workflows/dotnet-mqttnet.yml", ".github/workflows/_example.yml"]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   test:
