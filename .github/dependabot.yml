@@ -6,39 +6,59 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: pip
     directories: [/python/celery, /python/paho-mqtt, /python/pika]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: nuget
     directories: [/dotnet/mqttnet, /dotnet/rabbitmq-client]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: gomod
     directories: [/go/amqp-client, /go/paho-mqtt]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: maven
     directories: [/java/paho-mqtt, /java/rabbitmq-client]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: npm
     directories: [/javascript/amqp-client, /javascript/mqtt, /typescript/amqp-client]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: composer
     directories: [/php/php-amqplib, /php/php-mqtt-client]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: bundler
     directories: [/ruby/amqp-client, /ruby/mqtt]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: cargo
     directories: [/rust/amqp-client, /rust/rumqttc]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: swift
     directories: [/swift/mqttnio]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

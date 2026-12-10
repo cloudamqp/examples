@@ -8,7 +8,8 @@ on:
     paths: ["arduino/mqtt/**", ".github/workflows/arduino-mqtt.yml", ".github/workflows/_example.yml"]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   test:
