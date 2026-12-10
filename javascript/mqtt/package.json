@@ -9,6 +9,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "mqtt": "^5.16.1"
+    "mqtt": "^5.17.0"
   }
 }
