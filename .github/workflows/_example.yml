@@ -68,3 +68,25 @@ jobs:
 
       - name: Test
         run: ${{ inputs.test }}
+
+  # Dependabot patch and minor bumps merge themselves once the tests pass.
+  # Action bumps run every example's workflow, so those are merged by hand.
+  merge:
+    needs: test
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@v3
+        id: metadata
+
+      - if: >-
+          !startsWith(steps.metadata.outputs.package-ecosystem, 'github') &&
+          contains(fromJSON('["version-update:semver-patch", "version-update:semver-minor"]'), steps.metadata.outputs.update-type)
+        run: gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
