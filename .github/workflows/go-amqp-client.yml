@@ -8,7 +8,8 @@ on:
     paths: ["go/amqp-client/**", ".github/workflows/go-amqp-client.yml", ".github/workflows/_example.yml"]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   test:
