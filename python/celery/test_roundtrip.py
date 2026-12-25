@@ -14,8 +14,11 @@ def test_worker_runs_published_task():
 
     task_success.connect(on_success, weak=False)
     try:
-        # An embedded worker using the settings from celeryconfig.py
-        with start_worker(app, pool="solo", perform_ping_check=False):
+        # An embedded worker using the settings from celeryconfig.py. With AMQP
+        # heartbeats on, the worker's event loop can wait up to 10 seconds
+        # before it notices the stop, so allow more than the default 10.
+        with start_worker(app, pool="solo", perform_ping_check=False,
+                          shutdown_timeout=30):
             hello.delay("world")
             assert results.get(timeout=10) == "Hello world!"
     finally:
